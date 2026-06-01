@@ -32,8 +32,32 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Main">
-          <div className="hidden md:flex">
+        <div className="flex items-center gap-2">
+          <div className="md:hidden">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="Open menu">
+                  <IconMenu2 />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start">
+                <DropdownMenuGroup>
+                  {navItems.map((item) => {
+                    const isActive = pathname === item.href
+                    return (
+                      <DropdownMenuItem key={item.href} asChild>
+                        <Link href={item.href} aria-current={isActive ? "page" : undefined}>
+                          {item.label}
+                        </Link>
+                      </DropdownMenuItem>
+                    )
+                  })}
+                </DropdownMenuGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          <nav aria-label="Main" className="hidden md:block">
             <NavigationMenu viewport={false}>
               <NavigationMenuList>
                 {navItems.map((item) => {
@@ -54,31 +78,7 @@ export function Navbar() {
                 })}
               </NavigationMenuList>
             </NavigationMenu>
-          </div>
-        </nav>
-
-        <div className="md:hidden">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Open menu">
-                <IconMenu2 />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuGroup>
-                {navItems.map((item) => {
-                  const isActive = pathname === item.href
-                  return (
-                    <DropdownMenuItem key={item.href} asChild>
-                      <Link href={item.href} aria-current={isActive ? "page" : undefined}>
-                        {item.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  )
-                })}
-              </DropdownMenuGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          </nav>
         </div>
 
         <div className="flex items-center gap-2">
